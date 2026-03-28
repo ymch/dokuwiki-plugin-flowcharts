@@ -34,12 +34,9 @@ class renderer_plugin_flowcharts extends Doku_Renderer_xhtml {
     }
 
     function externallink($url, $name = null, $returnonly = false) {
-        $xhtml = parent::externallink($url, $name = null, true);
+        // Return only the URL string without any extra characters.
+        $xhtml = $url;
 
-        $xhtml = htmlentities($xhtml,ENT_NOQUOTES);
-        $xhtml = str_replace(array('"', '='), array('&#39;', '&#61;'), $xhtml);
-
-        //output formatted
         if($returnonly) {
             return $xhtml;
         } else {
